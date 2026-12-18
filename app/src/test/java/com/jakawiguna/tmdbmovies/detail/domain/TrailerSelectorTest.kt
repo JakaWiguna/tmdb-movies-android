@@ -1,6 +1,5 @@
 package com.jakawiguna.tmdbmovies.detail.domain
 
-import com.jakawiguna.tmdbmovies.core.network.VideoDto
 import org.junit.Assert.assertEquals
 import org.junit.Assert.assertNull
 import org.junit.Test
@@ -60,5 +59,5 @@ class TrailerSelectorTest {
         type: String = "Trailer",
         official: Boolean = false,
         size: Int = 0,
-    ) = VideoDto(key = key, site = site, type = type, official = official, size = size)
+    ) = Video(key = key, site = site, type = type, official = official, size = size)
 }

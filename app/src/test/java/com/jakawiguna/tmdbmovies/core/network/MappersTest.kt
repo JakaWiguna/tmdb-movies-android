@@ -1,5 +1,6 @@
 package com.jakawiguna.tmdbmovies.core.network
 
+import com.jakawiguna.tmdbmovies.detail.domain.Trailer
 import com.jakawiguna.tmdbmovies.genres.domain.Genre
 import org.junit.Assert.assertEquals
 import org.junit.Assert.assertNull
@@ -40,5 +41,22 @@ class MappersTest {
             Genre(id = 28, name = "Action"),
             GenreDto(id = 28, name = "Action").toDomain(),
         )
+    }
+}
+
+class MovieDetailMappingTest {
+    @Test
+    fun `detail picks the trailer from its videos`() {
+        val dto =
+            MovieDetailDto(
+                id = 1,
+                title = "A",
+                videos =
+                    VideosDto(
+                        listOf(VideoDto(key = "abc", site = "YouTube", type = "Trailer", official = true, size = 1080)),
+                    ),
+            )
+
+        assertEquals(Trailer(youtubeKey = "abc", isTeaser = false), dto.toDomain().trailer)
     }
 }
