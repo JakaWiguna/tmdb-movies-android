@@ -22,4 +22,9 @@
     <string name="error_server">TMDB is unavailable right now.</string>
     <string name="error_unknown">Something went wrong.</string>
     <string name="debug_token_hint">Debug: check TMDB_TOKEN in .env.</string>
+    <string name="detail_loading">Loading movie…</string>
+    <string name="detail_back">Back</string>
+    <string name="detail_no_overview">No overview available</string>
+    <string name="detail_trailer_unavailable">Trailer not available</string>
+    <string name="detail_reviews">Reviews</string>
 </resources>

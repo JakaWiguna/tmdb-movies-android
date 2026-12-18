@@ -22,4 +22,9 @@
     <string name="error_server">TMDB sedang tidak tersedia.</string>
     <string name="error_unknown">Terjadi kesalahan.</string>
     <string name="debug_token_hint">Debug: periksa TMDB_TOKEN di .env.</string>
+    <string name="detail_loading">Memuat film…</string>
+    <string name="detail_back">Kembali</string>
+    <string name="detail_no_overview">Belum ada ringkasan</string>
+    <string name="detail_trailer_unavailable">Trailer tidak tersedia</string>
+    <string name="detail_reviews">Ulasan</string>
 </resources>
