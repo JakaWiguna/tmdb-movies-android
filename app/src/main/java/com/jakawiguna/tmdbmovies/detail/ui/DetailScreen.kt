@@ -44,6 +44,7 @@ import com.jakawiguna.tmdbmovies.core.error.messageRes
 import com.jakawiguna.tmdbmovies.core.network.ImageUrls
 import com.jakawiguna.tmdbmovies.core.ui.ErrorView
 import com.jakawiguna.tmdbmovies.core.ui.formatRating
+import com.jakawiguna.tmdbmovies.core.ui.readingWidth
 import com.jakawiguna.tmdbmovies.detail.domain.MovieDetail
 import com.jakawiguna.tmdbmovies.detail.domain.Trailer
 import com.jakawiguna.tmdbmovies.detail.domain.formatRuntime
@@ -126,28 +127,33 @@ private fun DetailContent(
         verticalArrangement = Arrangement.spacedBy(SECTION_SPACING),
     ) {
         Backdrop(detail.backdropPath)
-        Header(detail)
-        Box(modifier = Modifier.padding(horizontal = CONTENT_PADDING)) {
-            val trailer = detail.trailer
-            if (trailer != null) {
-                trailerContent(trailer)
-            } else {
-                Text(
-                    text = stringResource(R.string.detail_trailer_unavailable),
-                    style = MaterialTheme.typography.bodyMedium,
-                )
-            }
-        }
-        Text(
-            text = detail.overview.ifBlank { stringResource(R.string.detail_no_overview) },
-            style = MaterialTheme.typography.bodyLarge,
-            modifier = Modifier.padding(horizontal = CONTENT_PADDING),
-        )
-        FilledTonalButton(
-            onClick = onReviewsClick,
-            modifier = Modifier.padding(horizontal = CONTENT_PADDING),
+        Column(
+            modifier = Modifier.readingWidth(),
+            verticalArrangement = Arrangement.spacedBy(SECTION_SPACING),
         ) {
-            Text(stringResource(R.string.detail_reviews))
+            Header(detail)
+            Box(modifier = Modifier.padding(horizontal = CONTENT_PADDING)) {
+                val trailer = detail.trailer
+                if (trailer != null) {
+                    trailerContent(trailer)
+                } else {
+                    Text(
+                        text = stringResource(R.string.detail_trailer_unavailable),
+                        style = MaterialTheme.typography.bodyMedium,
+                    )
+                }
+            }
+            Text(
+                text = detail.overview.ifBlank { stringResource(R.string.detail_no_overview) },
+                style = MaterialTheme.typography.bodyLarge,
+                modifier = Modifier.padding(horizontal = CONTENT_PADDING),
+            )
+            FilledTonalButton(
+                onClick = onReviewsClick,
+                modifier = Modifier.padding(horizontal = CONTENT_PADDING),
+            ) {
+                Text(stringResource(R.string.detail_reviews))
+            }
         }
         Spacer(Modifier.windowInsetsBottomHeight(WindowInsets.navigationBars))
     }
