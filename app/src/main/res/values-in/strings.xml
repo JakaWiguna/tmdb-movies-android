@@ -9,6 +9,7 @@
     <string name="about_title">Tentang</string>
     <string name="about_notice">Produk ini menggunakan TMDB API tetapi tidak didukung atau disertifikasi oleh TMDB.</string>
 
+    <string name="list_loading_more">Memuat lagi</string>
     <string name="action_retry">Coba lagi</string>
     <string name="error_no_connection">Tidak ada koneksi internet.</string>
     <string name="error_unauthorized">Token TMDB ditolak.</string>
