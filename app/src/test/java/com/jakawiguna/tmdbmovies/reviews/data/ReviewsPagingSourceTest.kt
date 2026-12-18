@@ -63,4 +63,26 @@ class ReviewsPagingSourceTest {
             assertEquals(emptyList<Review>(), result.data)
             assertNull(result.nextKey)
         }
+
+    @Test
+    fun reviewRepeatedOnALaterPage_isDroppedSoListKeysStayUnique() =
+        runTest {
+            coEvery { api.reviews(27205, 1) } returns
+                PagedDto(page = 1, results = listOf(ReviewDto(id = "r1", author = "A", content = "x")), totalPages = 3)
+            coEvery { api.reviews(27205, 2) } returns
+                PagedDto(
+                    page = 2,
+                    results =
+                        listOf(
+                            ReviewDto(id = "r1", author = "A", content = "x"),
+                            ReviewDto(id = "r2", author = "B", content = "y"),
+                        ),
+                    totalPages = 3,
+                )
+
+            source.load(refresh())
+            val second = source.load(append(2)) as LoadResult.Page<Int, Review>
+
+            assertEquals(listOf("r2"), second.data.map { it.id })
+        }
 }

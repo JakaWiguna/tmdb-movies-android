@@ -71,4 +71,22 @@ class MoviesPagingSourceTest {
 
             assertEquals(AppError.RateLimited, (result as LoadResult.Error).throwable.toAppError())
         }
+
+    @Test
+    fun movieRepeatedOnALaterPage_isDroppedSoListKeysStayUnique() =
+        runTest {
+            coEvery { api.discover(28, 1, false) } returns
+                PagedDto(page = 1, results = listOf(MovieDto(id = 98, title = "A")), totalPages = 3)
+            coEvery { api.discover(28, 2, false) } returns
+                PagedDto(
+                    page = 2,
+                    results = listOf(MovieDto(id = 98, title = "A"), MovieDto(id = 99, title = "B")),
+                    totalPages = 3,
+                )
+
+            source.load(refresh())
+            val second = source.load(append(2)) as LoadResult.Page<Int, Movie>
+
+            assertEquals(listOf(99), second.data.map { it.id })
+        }
 }
