@@ -7,14 +7,14 @@ import androidx.activity.enableEdgeToEdge
 import androidx.compose.foundation.layout.fillMaxSize
 import androidx.compose.material3.Scaffold
 import androidx.compose.ui.Modifier
-import com.jakawiguna.tmdbmovies.ui.theme.TmdbMoviesTheme
+import com.jakawiguna.tmdbmovies.core.ui.theme.TmdbTheme
 
 class MainActivity : ComponentActivity() {
     override fun onCreate(savedInstanceState: Bundle?) {
         super.onCreate(savedInstanceState)
         enableEdgeToEdge()
         setContent {
-            TmdbMoviesTheme {
+            TmdbTheme {
                 Scaffold(modifier = Modifier.fillMaxSize()) { _ -> }
             }
         }
