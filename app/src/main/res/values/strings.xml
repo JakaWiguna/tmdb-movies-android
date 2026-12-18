@@ -7,6 +7,7 @@
     <string name="genres_empty">No genres available.</string>
 
     <string name="about_title">About</string>
+    <string name="about_tmdb_logo">TMDB logo</string>
     <string name="about_notice">This product uses the TMDB API but is not endorsed or certified by TMDB.</string>
 
     <string name="list_loading_more">Loading more</string>

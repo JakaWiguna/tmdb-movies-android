@@ -1,0 +1,19 @@
+<?xml version="1.0" encoding="utf-8"?>
+<!-- In-app mark: the launcher glyph on its own tile, sized for a 32 dp slot. -->
+<vector xmlns:android="http://schemas.android.com/apk/res/android"
+    android:width="32dp"
+    android:height="32dp"
+    android:viewportWidth="32"
+    android:viewportHeight="32">
+    <path
+        android:fillColor="#0C0B09"
+        android:pathData="M8,0h16a8,8 0 0 1 8,8v16a8,8 0 0 1 -8,8h-16a8,8 0 0 1 -8,-8v-16a8,8 0 0 1 8,-8z" />
+    <path
+        android:fillColor="#00000000"
+        android:pathData="M10,9h12a2,2 0 0 1 2,2v10a2,2 0 0 1 -2,2h-12a2,2 0 0 1 -2,-2v-10a2,2 0 0 1 2,-2z"
+        android:strokeColor="#F2B63C"
+        android:strokeWidth="1.6" />
+    <path
+        android:fillColor="#F2B63C"
+        android:pathData="M14,12.5l6,3.5l-6,3.5z" />
+</vector>

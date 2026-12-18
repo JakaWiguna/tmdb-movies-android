@@ -1,5 +1,6 @@
 package com.jakawiguna.tmdbmovies.genres.ui
 
+import androidx.compose.foundation.Image
 import androidx.compose.foundation.layout.Arrangement
 import androidx.compose.foundation.layout.Box
 import androidx.compose.foundation.layout.Row
@@ -53,6 +54,31 @@ private val TILE_MIN_WIDTH = 156.dp
 private val TILE_MIN_HEIGHT = 88.dp
 private val GRID_SPACING = 12.dp
 private val GRID_PADDING = 16.dp
+private val BRAND_START_PADDING = 16.dp
+private val BRAND_GAP = 8.dp
+private const val NAME_VISIBLE_UNTIL = 0.5f
+
+/**
+ * App mark and name at the start of the top bar. The name is dropped once the bar collapses, because the
+ * collapsed title ("Genres") would otherwise run into it. The mark is decorative: the name beside it says it.
+ */
+@Composable
+private fun Brand(showName: Boolean) {
+    Row(
+        modifier = Modifier.padding(start = BRAND_START_PADDING),
+        verticalAlignment = Alignment.CenterVertically,
+        horizontalArrangement = Arrangement.spacedBy(BRAND_GAP),
+    ) {
+        Image(painter = painterResource(R.drawable.ic_app_logo), contentDescription = null)
+        if (showName) {
+            Text(
+                text = stringResource(R.string.app_name),
+                style = MaterialTheme.typography.titleMedium,
+                maxLines = 1,
+            )
+        }
+    }
+}
 
 @OptIn(ExperimentalMaterial3Api::class)
 @Composable
@@ -70,6 +96,7 @@ fun GenresScreen(
             LargeTopAppBar(
                 title = { Text(stringResource(R.string.genres_title)) },
                 scrollBehavior = scrollBehavior,
+                navigationIcon = { Brand(showName = scrollBehavior.state.collapsedFraction < NAME_VISIBLE_UNTIL) },
                 actions = {
                     IconButton(onClick = { showAbout = true }) {
                         Icon(

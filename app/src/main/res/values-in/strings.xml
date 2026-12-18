@@ -7,6 +7,7 @@
     <string name="genres_empty">Genre belum tersedia.</string>
 
     <string name="about_title">Tentang</string>
+    <string name="about_tmdb_logo">Logo TMDB</string>
     <string name="about_notice">Produk ini menggunakan TMDB API tetapi tidak didukung atau disertifikasi oleh TMDB.</string>
 
     <string name="list_loading_more">Memuat lagi</string>

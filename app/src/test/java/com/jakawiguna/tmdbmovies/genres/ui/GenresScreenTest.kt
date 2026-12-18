@@ -4,6 +4,8 @@ import androidx.compose.ui.test.junit4.createComposeRule
 import androidx.compose.ui.test.onNodeWithContentDescription
 import androidx.compose.ui.test.onNodeWithText
 import androidx.compose.ui.test.performClick
+import androidx.compose.ui.test.performTouchInput
+import androidx.compose.ui.test.swipeUp
 import com.jakawiguna.tmdbmovies.core.error.AppError
 import com.jakawiguna.tmdbmovies.core.ui.theme.TmdbTheme
 import com.jakawiguna.tmdbmovies.genres.domain.Genre
@@ -12,6 +14,8 @@ import org.junit.Rule
 import org.junit.Test
 import org.junit.runner.RunWith
 import org.robolectric.RobolectricTestRunner
+
+private const val GENRE_COUNT = 30
 
 @RunWith(RobolectricTestRunner::class)
 class GenresScreenTest {
@@ -43,6 +47,27 @@ class GenresScreenTest {
         composeRule.onNodeWithText("Action").performClick()
 
         assertTrue(clicked == action)
+    }
+
+    @Test
+    fun topBar_showsTheAppName() {
+        composeRule.setContent { TmdbTheme { GenresScreen(GenresUiState.Empty, {}, {}) } }
+
+        composeRule.onNodeWithText("TMDB Movies").assertExists()
+    }
+
+    @Test
+    fun scrolledUp_hidesTheAppNameSoItDoesNotRunIntoTheTitle() {
+        val genres = List(GENRE_COUNT) { Genre(it, "Genre $it") }
+        composeRule.setContent {
+            TmdbTheme { GenresScreen(GenresUiState.Content(genres), {}, {}) }
+        }
+
+        composeRule.onNodeWithText("Genre 0").performTouchInput { swipeUp() }
+        composeRule.waitForIdle()
+
+        composeRule.onNodeWithText("TMDB Movies").assertDoesNotExist()
+        composeRule.onNodeWithText("Genres").assertExists()
     }
 
     @Test
