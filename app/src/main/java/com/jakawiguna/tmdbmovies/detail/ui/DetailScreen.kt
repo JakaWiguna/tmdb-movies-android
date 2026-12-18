@@ -14,8 +14,10 @@ import androidx.compose.foundation.layout.height
 import androidx.compose.foundation.layout.navigationBars
 import androidx.compose.foundation.layout.padding
 import androidx.compose.foundation.layout.size
+import androidx.compose.foundation.layout.statusBars
 import androidx.compose.foundation.layout.statusBarsPadding
 import androidx.compose.foundation.layout.windowInsetsBottomHeight
+import androidx.compose.foundation.layout.windowInsetsTopHeight
 import androidx.compose.foundation.rememberScrollState
 import androidx.compose.foundation.shape.CircleShape
 import androidx.compose.foundation.verticalScroll
@@ -59,6 +61,7 @@ private val LOADING_SIZE = 48.dp
 private const val YEAR_LENGTH = 4
 private const val BACK_SCRIM_ALPHA = 0.6f
 private const val FADE_START = 0.6f
+private const val STATUS_SCRIM_ALPHA = 0.92f
 private const val GENRE_SEPARATOR = " · "
 
 /** Stateless movie detail. The trailer player is a slot so this screen does not depend on the player. */
@@ -197,6 +200,22 @@ private fun Backdrop(path: String?) {
                 contentDescription = null,
             )
         }
+        // Keeps the status bar icons readable over a busy image: they follow the theme, so the scrim does too.
+        Box(
+            modifier =
+                Modifier
+                    .align(Alignment.TopCenter)
+                    .fillMaxWidth()
+                    .windowInsetsTopHeight(WindowInsets.statusBars)
+                    .background(
+                        Brush.verticalGradient(
+                            listOf(
+                                MaterialTheme.colorScheme.surface.copy(alpha = STATUS_SCRIM_ALPHA),
+                                Color.Transparent,
+                            ),
+                        ),
+                    ),
+        )
     }
 }
 
