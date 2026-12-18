@@ -7,10 +7,10 @@ import kotlinx.coroutines.flow.flowOf
 import kotlinx.coroutines.test.runTest
 import kotlinx.serialization.Serializable
 import kotlinx.serialization.json.Json
-import mockwebserver3.MockResponse
-import mockwebserver3.MockWebServer
 import okhttp3.OkHttpClient
 import okhttp3.Request
+import okhttp3.mockwebserver.MockResponse
+import okhttp3.mockwebserver.MockWebServer
 import org.junit.Assert.assertEquals
 import org.junit.Test
 
@@ -34,14 +34,14 @@ class ToolchainSmokeTest {
     @Test
     fun mockWebServer_roundTrip() {
         val server = MockWebServer()
-        server.enqueue(MockResponse.Builder().body("ok").build())
+        server.enqueue(MockResponse().setBody("ok"))
         server.start()
         try {
             val request = Request.Builder().url(server.url("/")).build()
-            val body = OkHttpClient().newCall(request).execute().use { it.body.string() }
+            val body = OkHttpClient().newCall(request).execute().use { it.body?.string() }
             assertEquals("ok", body)
         } finally {
-            server.close()
+            server.shutdown()
         }
     }
 
