@@ -1,3 +1,20 @@
 <resources>
     <string name="app_name">TMDB Movies</string>
+
+    <string name="genres_title">Genres</string>
+    <string name="genres_about">About</string>
+    <string name="genres_loading">Loading genres</string>
+    <string name="genres_empty">No genres available.</string>
+
+    <string name="about_title">About</string>
+    <string name="about_notice">This product uses the TMDB API but is not endorsed or certified by TMDB.</string>
+
+    <string name="action_retry">Retry</string>
+    <string name="error_no_connection">No internet connection.</string>
+    <string name="error_unauthorized">The TMDB token was rejected.</string>
+    <string name="error_not_found">Not found.</string>
+    <string name="error_rate_limited">Too many requests. Try again shortly.</string>
+    <string name="error_server">TMDB is unavailable right now.</string>
+    <string name="error_unknown">Something went wrong.</string>
+    <string name="debug_token_hint">Debug: check TMDB_TOKEN in .env.</string>
 </resources>

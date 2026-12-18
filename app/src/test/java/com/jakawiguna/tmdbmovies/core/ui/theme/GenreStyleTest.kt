@@ -1,6 +1,8 @@
 package com.jakawiguna.tmdbmovies.core.ui.theme
 
+import com.jakawiguna.tmdbmovies.R
 import org.junit.Assert.assertEquals
+import org.junit.Assert.assertNotEquals
 import org.junit.Assert.assertTrue
 import org.junit.Test
 
@@ -23,5 +25,15 @@ class GenreStyleTest {
     fun genreAccentIndex_rejectsEmptyPalette() {
         val failed = runCatching { genreAccentIndex(28, 0) }.isFailure
         assertTrue(failed)
+    }
+
+    @Test
+    fun genreIcon_knownGenre_isNotTheGenericFilm() {
+        assertNotEquals(R.drawable.ic_movie, genreIcon(28))
+    }
+
+    @Test
+    fun genreIcon_unknownId_isTheGenericFilm() {
+        assertEquals(R.drawable.ic_movie, genreIcon(99999))
     }
 }

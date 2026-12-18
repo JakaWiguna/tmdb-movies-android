@@ -1,4 +1,20 @@
-<?xml version="1.0" encoding="utf-8"?>
 <resources>
     <string name="app_name">Film TMDB</string>
+
+    <string name="genres_title">Genre</string>
+    <string name="genres_about">Tentang</string>
+    <string name="genres_loading">Memuat genre</string>
+    <string name="genres_empty">Genre belum tersedia.</string>
+
+    <string name="about_title">Tentang</string>
+    <string name="about_notice">Produk ini menggunakan TMDB API tetapi tidak didukung atau disertifikasi oleh TMDB.</string>
+
+    <string name="action_retry">Coba lagi</string>
+    <string name="error_no_connection">Tidak ada koneksi internet.</string>
+    <string name="error_unauthorized">Token TMDB ditolak.</string>
+    <string name="error_not_found">Tidak ditemukan.</string>
+    <string name="error_rate_limited">Terlalu banyak permintaan. Coba lagi sebentar.</string>
+    <string name="error_server">TMDB sedang tidak tersedia.</string>
+    <string name="error_unknown">Terjadi kesalahan.</string>
+    <string name="debug_token_hint">Debug: periksa TMDB_TOKEN di .env.</string>
 </resources>
