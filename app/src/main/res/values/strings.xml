@@ -10,6 +10,10 @@
     <string name="about_notice">This product uses the TMDB API but is not endorsed or certified by TMDB.</string>
 
     <string name="list_loading_more">Loading more</string>
+    <string name="movies_back">Back</string>
+    <string name="movies_loading">Loading movies</string>
+    <string name="movies_empty">No movies in this genre.</string>
+    <string name="movie_rating_out_of_ten">%1$s out of 10</string>
     <string name="action_retry">Retry</string>
     <string name="error_no_connection">No internet connection.</string>
     <string name="error_unauthorized">The TMDB token was rejected.</string>

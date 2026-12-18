@@ -30,3 +30,7 @@ fun CombinedLoadStates.toListState(itemCount: Int): ListState {
 
 /** The error from loading the next page, or null when the next page is fine. */
 fun CombinedLoadStates.appendError(): AppError? = (append as? LoadState.Error)?.error?.toAppError()
+
+/** The error from a refresh that failed while rows are still on screen, or null. */
+fun CombinedLoadStates.refreshErrorWithContent(itemCount: Int): AppError? =
+    if (itemCount > 0) (refresh as? LoadState.Error)?.error?.toAppError() else null
