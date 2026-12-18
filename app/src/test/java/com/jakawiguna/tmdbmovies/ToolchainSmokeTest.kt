@@ -15,14 +15,14 @@ import org.junit.Assert.assertEquals
 import org.junit.Test
 
 class ToolchainSmokeTest {
-
     @Test
-    fun turbine_collectsFlow() = runTest {
-        flowOf(1).test {
-            assertEquals(1, awaitItem())
-            awaitComplete()
+    fun turbine_collectsFlow() =
+        runTest {
+            flowOf(1).test {
+                assertEquals(1, awaitItem())
+                awaitComplete()
+            }
         }
-    }
 
     @Test
     fun mockk_verifiesCall() {
@@ -51,5 +51,7 @@ class ToolchainSmokeTest {
     }
 
     @Serializable
-    data class Ping(val a: Int)
+    data class Ping(
+        val a: Int,
+    )
 }

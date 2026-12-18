@@ -1,0 +1,15 @@
+# Detekt rules on top of the defaults. Keep this file small: every override needs a reason.
+build:
+  maxIssues: 0
+
+style:
+  MagicNumber:
+    ignoreNumbers: ['-1', '0', '1', '2']
+    ignoreAnnotated: ['Preview']
+    ignorePropertyDeclaration: true
+
+naming:
+  FunctionNaming:
+    ignoreAnnotated: ['Composable']
+  TopLevelPropertyNaming:
+    constantPattern: '[A-Z][_A-Za-z0-9]*'
