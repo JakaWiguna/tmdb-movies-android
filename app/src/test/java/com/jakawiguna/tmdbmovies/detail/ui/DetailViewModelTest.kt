@@ -1,6 +1,5 @@
 package com.jakawiguna.tmdbmovies.detail.ui
 
-import androidx.lifecycle.SavedStateHandle
 import app.cash.turbine.test
 import com.jakawiguna.tmdbmovies.core.error.AppError
 import com.jakawiguna.tmdbmovies.core.error.AppResult
@@ -40,7 +39,7 @@ class DetailViewModelTest {
             object : MovieDetailRepository {
                 override fun detail(movieId: Int): Flow<AppResult<MovieDetail>> = flowOf(result)
             }
-        return DetailViewModel(GetMovieDetailUseCase(repository), SavedStateHandle(mapOf("movieId" to 1)))
+        return DetailViewModel(movieId = 1, getMovieDetail = GetMovieDetailUseCase(repository))
     }
 
     @Test

@@ -1,27 +1,30 @@
 package com.jakawiguna.tmdbmovies.movies.ui
 
-import androidx.lifecycle.SavedStateHandle
 import androidx.lifecycle.ViewModel
 import androidx.lifecycle.viewModelScope
 import androidx.paging.PagingData
 import androidx.paging.cachedIn
 import com.jakawiguna.tmdbmovies.movies.domain.GetMoviesByGenreUseCase
 import com.jakawiguna.tmdbmovies.movies.domain.Movie
+import dagger.assisted.Assisted
+import dagger.assisted.AssistedFactory
+import dagger.assisted.AssistedInject
 import dagger.hilt.android.lifecycle.HiltViewModel
 import kotlinx.coroutines.flow.Flow
-import javax.inject.Inject
 
-private const val GENRE_ID_KEY = "genreId"
-
-@HiltViewModel
+/** The genre arrives from the navigation key through assisted injection, so it can never be missing. */
+@HiltViewModel(assistedFactory = MoviesViewModel.Factory::class)
 class MoviesViewModel
-    @Inject
+    @AssistedInject
     constructor(
-        private val getMoviesByGenre: GetMoviesByGenreUseCase,
-        savedStateHandle: SavedStateHandle,
+        @Assisted genreId: Int,
+        getMoviesByGenre: GetMoviesByGenreUseCase,
     ) : ViewModel() {
-        private val genreId: Int = checkNotNull(savedStateHandle.get<Int>(GENRE_ID_KEY))
-
         /** Paging stream kept alive across configuration changes. */
         val movies: Flow<PagingData<Movie>> = getMoviesByGenre(genreId).cachedIn(viewModelScope)
+
+        @AssistedFactory
+        interface Factory {
+            fun create(genreId: Int): MoviesViewModel
+        }
     }

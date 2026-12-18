@@ -1,11 +1,13 @@
 package com.jakawiguna.tmdbmovies.detail.ui
 
-import androidx.lifecycle.SavedStateHandle
 import androidx.lifecycle.ViewModel
 import androidx.lifecycle.viewModelScope
 import com.jakawiguna.tmdbmovies.core.error.AppResult
 import com.jakawiguna.tmdbmovies.detail.domain.GetMovieDetailUseCase
 import com.jakawiguna.tmdbmovies.detail.domain.MovieDetail
+import dagger.assisted.Assisted
+import dagger.assisted.AssistedFactory
+import dagger.assisted.AssistedInject
 import dagger.hilt.android.lifecycle.HiltViewModel
 import kotlinx.coroutines.Job
 import kotlinx.coroutines.channels.Channel
@@ -15,19 +17,14 @@ import kotlinx.coroutines.flow.StateFlow
 import kotlinx.coroutines.flow.asStateFlow
 import kotlinx.coroutines.flow.receiveAsFlow
 import kotlinx.coroutines.launch
-import javax.inject.Inject
 
-private const val MOVIE_ID_KEY = "movieId"
-
-@HiltViewModel
+@HiltViewModel(assistedFactory = DetailViewModel.Factory::class)
 class DetailViewModel
-    @Inject
+    @AssistedInject
     constructor(
+        @Assisted private val movieId: Int,
         private val getMovieDetail: GetMovieDetailUseCase,
-        savedStateHandle: SavedStateHandle,
     ) : ViewModel() {
-        private val movieId: Int = checkNotNull(savedStateHandle.get<Int>(MOVIE_ID_KEY))
-
         private val _state = MutableStateFlow<DetailUiState>(DetailUiState.Loading)
         val state: StateFlow<DetailUiState> = _state.asStateFlow()
 
@@ -63,4 +60,9 @@ class DetailViewModel
                 is AppResult.Success -> DetailUiState.Content(value)
                 is AppResult.Failure -> DetailUiState.Error(error)
             }
+
+        @AssistedFactory
+        interface Factory {
+            fun create(movieId: Int): DetailViewModel
+        }
     }

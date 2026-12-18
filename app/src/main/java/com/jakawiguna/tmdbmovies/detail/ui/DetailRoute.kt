@@ -11,7 +11,7 @@ import androidx.compose.ui.platform.LocalContext
 fun DetailRoute(
     viewModel: DetailViewModel,
     onBack: () -> Unit,
-    onReviewsClick: () -> Unit,
+    onReviewsClick: (movieTitle: String) -> Unit,
 ) {
     val state by viewModel.state.collectAsState()
     val context = LocalContext.current
@@ -26,7 +26,7 @@ fun DetailRoute(
 
     DetailScreen(
         state = state,
-        onReviewsClick = onReviewsClick,
+        onReviewsClick = { (state as? DetailUiState.Content)?.detail?.title?.let(onReviewsClick) },
         onRetry = viewModel::retry,
         onBack = onBack,
         trailerContent = { trailer ->

@@ -1,6 +1,5 @@
 package com.jakawiguna.tmdbmovies.reviews.ui
 
-import androidx.lifecycle.SavedStateHandle
 import androidx.paging.Pager
 import androidx.paging.PagingConfig
 import androidx.paging.PagingData
@@ -47,8 +46,8 @@ class ReviewsViewModelTest {
         runTest {
             val viewModel =
                 ReviewsViewModel(
+                    movieId = 27205,
                     getReviews = GetReviewsUseCase(repository),
-                    savedStateHandle = SavedStateHandle(mapOf("movieId" to 27205)),
                 )
 
             val shown = viewModel.reviews.asSnapshot { scrollTo(index = 39) }

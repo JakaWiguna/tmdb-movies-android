@@ -1,9 +1,13 @@
 package com.jakawiguna.tmdbmovies.reviews.ui
 
 import androidx.compose.foundation.layout.Column
+import androidx.compose.foundation.layout.PaddingValues
 import androidx.compose.foundation.layout.Row
+import androidx.compose.foundation.layout.Spacer
+import androidx.compose.foundation.layout.height
 import androidx.compose.foundation.layout.padding
 import androidx.compose.foundation.layout.size
+import androidx.compose.material3.HorizontalDivider
 import androidx.compose.material3.Icon
 import androidx.compose.material3.MaterialTheme
 import androidx.compose.material3.Text
@@ -27,6 +31,11 @@ import com.jakawiguna.tmdbmovies.reviews.domain.Review
 private const val COLLAPSED_LINES = 4
 private val ITEM_PADDING = 16.dp
 private val STAR_SIZE = 16.dp
+private val AUTHOR_GAP = 4.dp
+private val ITEM_VERTICAL_PADDING = 16.dp
+
+/** TMDB reviews are markdown; emphasis markers would show as stray asterisks, so they are dropped. */
+internal fun plainReviewText(content: String): String = content.replace("*", "")
 
 /** One review. Long text collapses to [COLLAPSED_LINES]; expansion state lives with the item. */
 @Composable
@@ -37,7 +46,7 @@ fun ReviewItem(
     var expanded by rememberSaveable(review.id) { mutableStateOf(false) }
     var canExpand by rememberSaveable(review.id) { mutableStateOf(false) }
 
-    Column(modifier = modifier.padding(horizontal = ITEM_PADDING, vertical = 12.dp)) {
+    Column(modifier = modifier.padding(horizontal = ITEM_PADDING, vertical = ITEM_VERTICAL_PADDING)) {
         Row(verticalAlignment = Alignment.CenterVertically) {
             Text(
                 text = review.author,
@@ -61,16 +70,21 @@ fun ReviewItem(
                 }
             }
         }
+        Spacer(Modifier.height(AUTHOR_GAP))
         Text(
-            text = review.content,
+            text = plainReviewText(review.content),
             style = MaterialTheme.typography.bodyMedium,
             maxLines = if (expanded) Int.MAX_VALUE else COLLAPSED_LINES,
             onTextLayout = { result -> if (!expanded) canExpand = result.hasVisualOverflow },
         )
         if (canExpand) {
-            TextButton(onClick = { expanded = !expanded }) {
+            TextButton(
+                onClick = { expanded = !expanded },
+                contentPadding = PaddingValues(horizontal = 0.dp),
+            ) {
                 Text(stringResource(if (expanded) R.string.reviews_show_less else R.string.reviews_read_more))
             }
         }
+        HorizontalDivider(modifier = Modifier.padding(top = AUTHOR_GAP))
     }
 }

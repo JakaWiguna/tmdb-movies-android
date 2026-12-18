@@ -6,24 +6,32 @@ import androidx.compose.foundation.layout.Arrangement
 import androidx.compose.foundation.layout.Box
 import androidx.compose.foundation.layout.Column
 import androidx.compose.foundation.layout.Row
+import androidx.compose.foundation.layout.Spacer
+import androidx.compose.foundation.layout.WindowInsets
 import androidx.compose.foundation.layout.fillMaxSize
 import androidx.compose.foundation.layout.fillMaxWidth
 import androidx.compose.foundation.layout.height
+import androidx.compose.foundation.layout.navigationBars
 import androidx.compose.foundation.layout.padding
 import androidx.compose.foundation.layout.size
 import androidx.compose.foundation.layout.statusBarsPadding
+import androidx.compose.foundation.layout.windowInsetsBottomHeight
 import androidx.compose.foundation.rememberScrollState
+import androidx.compose.foundation.shape.CircleShape
 import androidx.compose.foundation.verticalScroll
 import androidx.compose.material3.CircularProgressIndicator
+import androidx.compose.material3.FilledTonalButton
 import androidx.compose.material3.Icon
 import androidx.compose.material3.IconButton
 import androidx.compose.material3.MaterialTheme
-import androidx.compose.material3.OutlinedButton
+import androidx.compose.material3.Surface
 import androidx.compose.material3.Text
 import androidx.compose.runtime.Composable
 import androidx.compose.ui.Alignment
 import androidx.compose.ui.Modifier
 import androidx.compose.ui.draw.clip
+import androidx.compose.ui.graphics.Brush
+import androidx.compose.ui.graphics.Color
 import androidx.compose.ui.layout.ContentScale
 import androidx.compose.ui.res.painterResource
 import androidx.compose.ui.res.stringResource
@@ -48,6 +56,8 @@ private val META_SPACING = 12.dp
 private val SECTION_SPACING = 16.dp
 private val LOADING_SIZE = 48.dp
 private const val YEAR_LENGTH = 4
+private const val BACK_SCRIM_ALPHA = 0.6f
+private const val FADE_START = 0.6f
 private const val GENRE_SEPARATOR = " · "
 
 /** Stateless movie detail. The trailer player is a slot so this screen does not depend on the player. */
@@ -59,37 +69,40 @@ fun DetailScreen(
     onBack: () -> Unit,
     trailerContent: @Composable (Trailer) -> Unit,
 ) {
-    Box(modifier = Modifier.fillMaxSize()) {
-        when (state) {
-            DetailUiState.Loading -> {
-                LoadingView()
-            }
+    Surface(modifier = Modifier.fillMaxSize()) {
+        Box {
+            when (state) {
+                DetailUiState.Loading -> {
+                    LoadingView()
+                }
 
-            is DetailUiState.Error -> {
-                ErrorView(state.error.messageRes(), onRetry = onRetry)
-            }
+                is DetailUiState.Error -> {
+                    ErrorView(state.error.messageRes(), onRetry = onRetry)
+                }
 
-            is DetailUiState.Content -> {
-                DetailContent(
-                    detail = state.detail,
-                    onReviewsClick = onReviewsClick,
-                    trailerContent = trailerContent,
+                is DetailUiState.Content -> {
+                    DetailContent(
+                        detail = state.detail,
+                        onReviewsClick = onReviewsClick,
+                        trailerContent = trailerContent,
+                    )
+                }
+            }
+            IconButton(
+                onClick = onBack,
+                modifier =
+                    Modifier
+                        .align(Alignment.TopStart)
+                        .statusBarsPadding()
+                        .padding(BACK_BUTTON_INSET)
+                        .size(TOUCH_TARGET)
+                        .background(MaterialTheme.colorScheme.surface.copy(alpha = BACK_SCRIM_ALPHA), CircleShape),
+            ) {
+                Icon(
+                    painter = painterResource(R.drawable.ic_arrow_back),
+                    contentDescription = stringResource(R.string.detail_back),
                 )
             }
-        }
-        IconButton(
-            onClick = onBack,
-            modifier =
-                Modifier
-                    .align(Alignment.TopStart)
-                    .statusBarsPadding()
-                    .padding(BACK_BUTTON_INSET)
-                    .size(TOUCH_TARGET),
-        ) {
-            Icon(
-                painter = painterResource(R.drawable.ic_arrow_back),
-                contentDescription = stringResource(R.string.detail_back),
-            )
         }
     }
 }
@@ -130,12 +143,13 @@ private fun DetailContent(
             style = MaterialTheme.typography.bodyLarge,
             modifier = Modifier.padding(horizontal = CONTENT_PADDING),
         )
-        OutlinedButton(
+        FilledTonalButton(
             onClick = onReviewsClick,
             modifier = Modifier.padding(horizontal = CONTENT_PADDING),
         ) {
             Text(stringResource(R.string.detail_reviews))
         }
+        Spacer(Modifier.windowInsetsBottomHeight(WindowInsets.navigationBars))
     }
 }
 
@@ -156,6 +170,20 @@ private fun Backdrop(path: String?) {
                 contentDescription = null,
                 contentScale = ContentScale.Crop,
                 modifier = Modifier.fillMaxSize(),
+            )
+            Box(
+                modifier =
+                    Modifier
+                        .fillMaxSize()
+                        .background(
+                            Brush.verticalGradient(
+                                colorStops =
+                                    arrayOf(
+                                        FADE_START to Color.Transparent,
+                                        1f to MaterialTheme.colorScheme.surface,
+                                    ),
+                            ),
+                        ),
             )
         } else {
             Image(
