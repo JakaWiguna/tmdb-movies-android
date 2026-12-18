@@ -16,6 +16,19 @@ val tmdbToken: String =
         ?.also { require(!it.contains(Regex("[\\s\"']"))) { ".env TMDB_TOKEN must not contain whitespace or quotes" } }
         ?: "MISSING_TMDB_TOKEN"
 
+// Robolectric normally downloads its Android jar into ~/.m2 and fails when the user profile path
+// contains a space. Gradle fetches the jar into the build folder instead and Robolectric reads it
+// from there (offline). The version must match the Android jar of the Robolectric version in the catalog.
+val robolectricRuntime: Configuration by configurations.creating {
+    isCanBeConsumed = false
+    isCanBeResolved = true
+}
+val robolectricDepsDir = layout.buildDirectory.dir("robolectric-deps")
+val copyRobolectricRuntime by tasks.registering(Copy::class) {
+    from(robolectricRuntime)
+    into(robolectricDepsDir)
+}
+
 plugins {
     alias(libs.plugins.android.application)
     alias(libs.plugins.kotlin.compose)
@@ -61,6 +74,14 @@ android {
         compose = true
         buildConfig = true
     }
+    testOptions {
+        unitTests.isIncludeAndroidResources = true
+        unitTests.all {
+            it.dependsOn(copyRobolectricRuntime)
+            it.systemProperty("robolectric.offline", "true")
+            it.systemProperty("robolectric.dependency.dir", robolectricDepsDir.get().asFile.absolutePath)
+        }
+    }
 }
 
 dependencies {
@@ -85,6 +106,9 @@ dependencies {
     testImplementation(libs.kotlinx.coroutines.test)
     testImplementation(libs.mockwebserver)
     testImplementation(libs.okhttp)
+    testImplementation(libs.robolectric)
+    robolectricRuntime("org.robolectric:android-all-instrumented:17-robolectric-16653203-i7")
+    testImplementation(libs.androidx.compose.ui.test.junit4)
     debugImplementation(libs.androidx.compose.ui.test.manifest)
     debugImplementation(libs.androidx.compose.ui.tooling)
 }
