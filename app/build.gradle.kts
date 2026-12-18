@@ -93,6 +93,8 @@ dependencies {
     implementation(libs.androidx.compose.ui.tooling.preview)
     implementation(libs.androidx.core.ktx)
     implementation(libs.androidx.paging.compose)
+    implementation(libs.coil.compose)
+    implementation(libs.coil.network.okhttp)
     implementation(libs.androidx.lifecycle.runtime.ktx)
     implementation(libs.kotlinx.serialization.json)
     implementation(libs.hilt.android)
@@ -110,6 +112,7 @@ dependencies {
     testImplementation(libs.robolectric)
     robolectricRuntime("org.robolectric:android-all-instrumented:17-robolectric-16653203-i7")
     testImplementation(libs.androidx.compose.ui.test.junit4)
+    testImplementation(libs.androidx.paging.testing)
     debugImplementation(libs.androidx.compose.ui.test.manifest)
     debugImplementation(libs.androidx.compose.ui.tooling)
 }
