@@ -33,4 +33,7 @@
     <string name="reviews_read_more">Read more</string>
     <string name="reviews_show_less">Show less</string>
     <string name="reviews_back">Back</string>
+    <string name="trailer_label">Trailer</string>
+    <string name="trailer_teaser">Teaser</string>
+    <string name="trailer_play">Play trailer</string>
 </resources>

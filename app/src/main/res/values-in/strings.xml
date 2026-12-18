@@ -33,4 +33,7 @@
     <string name="reviews_read_more">Baca selengkapnya</string>
     <string name="reviews_show_less">Tampilkan lebih sedikit</string>
     <string name="reviews_back">Kembali</string>
+    <string name="trailer_label">Trailer</string>
+    <string name="trailer_teaser">Teaser</string>
+    <string name="trailer_play">Putar trailer</string>
 </resources>
