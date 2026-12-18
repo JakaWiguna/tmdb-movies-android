@@ -1,3 +1,21 @@
+// TMDB token: read from `.env` (gitignored, see `.env.example`). Missing file or key
+// falls back to a placeholder so the build still succeeds; requests then fail with 401.
+val tmdbToken: String = providers
+    .fileContents(rootProject.layout.projectDirectory.file(".env"))
+    .asText
+    .getOrElse("")
+    .lines()
+    .map { it.trim() }
+    .filter { it.isNotEmpty() && !it.startsWith("#") && it.contains("=") }
+    .associate { line ->
+        val (key, value) = line.split("=", limit = 2)
+        key.trim() to value.trim().removeSurrounding("\"").removeSurrounding("'")
+    }
+    .get("TMDB_TOKEN")
+    ?.takeIf { it.isNotBlank() }
+    ?.also { require(!it.contains(Regex("[\\s\"']"))) { ".env TMDB_TOKEN must not contain whitespace or quotes" } }
+    ?: "MISSING_TMDB_TOKEN"
+
 plugins {
     alias(libs.plugins.android.application)
     alias(libs.plugins.kotlin.compose)
@@ -19,6 +37,8 @@ android {
         versionCode = 1
         versionName = "1.0"
 
+        buildConfigField("String", "TMDB_TOKEN", "\"$tmdbToken\"")
+
         testInstrumentationRunner = "androidx.test.runner.AndroidJUnitRunner"
     }
 
@@ -36,6 +56,7 @@ android {
     }
     buildFeatures {
         compose = true
+        buildConfig = true
     }
 }
 
