@@ -1,8 +1,11 @@
 package com.jakawiguna.tmdbmovies.core.error
 
+import okhttp3.ResponseBody.Companion.toResponseBody
 import org.junit.Assert.assertEquals
 import org.junit.Assert.assertTrue
 import org.junit.Test
+import retrofit2.HttpException
+import retrofit2.Response
 import java.io.IOException
 
 class AppErrorMappingTest {
@@ -10,6 +13,18 @@ class AppErrorMappingTest {
     fun ioException_mapsToNoConnection() {
         assertEquals(AppError.NoConnection, IOException("offline").toAppError())
     }
+
+    @Test
+    fun httpException_401_mapsToUnauthorized() {
+        assertEquals(AppError.Unauthorized, HttpException(errorResponse(401)).toAppError())
+    }
+
+    @Test
+    fun httpException_503_mapsToServer() {
+        assertEquals(AppError.Server, HttpException(errorResponse(503)).toAppError())
+    }
+
+    private fun errorResponse(code: Int): Response<Any> = Response.error(code, "".toResponseBody())
 
     @Test
     fun appException_keepsItsError() {

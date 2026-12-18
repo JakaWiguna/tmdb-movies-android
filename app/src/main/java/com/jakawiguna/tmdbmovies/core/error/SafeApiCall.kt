@@ -1,11 +1,13 @@
 package com.jakawiguna.tmdbmovies.core.error
 
+import retrofit2.HttpException
 import java.io.IOException
 import kotlin.coroutines.cancellation.CancellationException
 
 fun Throwable.toAppError(): AppError =
     when (this) {
         is AppException -> error
+        is HttpException -> appErrorForHttpStatus(code())
         is IOException -> AppError.NoConnection
         else -> AppError.Unknown(message)
     }
