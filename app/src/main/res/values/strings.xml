@@ -27,4 +27,10 @@
     <string name="detail_no_overview">No overview available</string>
     <string name="detail_trailer_unavailable">Trailer not available</string>
     <string name="detail_reviews">Reviews</string>
+    <string name="reviews_title">Reviews for %1$s</string>
+    <string name="reviews_empty">No reviews yet.</string>
+    <string name="reviews_loading">Loading reviews…</string>
+    <string name="reviews_read_more">Read more</string>
+    <string name="reviews_show_less">Show less</string>
+    <string name="reviews_back">Back</string>
 </resources>

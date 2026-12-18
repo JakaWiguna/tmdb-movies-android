@@ -27,4 +27,10 @@
     <string name="detail_no_overview">Belum ada ringkasan</string>
     <string name="detail_trailer_unavailable">Trailer tidak tersedia</string>
     <string name="detail_reviews">Ulasan</string>
+    <string name="reviews_title">Ulasan untuk %1$s</string>
+    <string name="reviews_empty">Belum ada ulasan.</string>
+    <string name="reviews_loading">Memuat ulasan…</string>
+    <string name="reviews_read_more">Baca selengkapnya</string>
+    <string name="reviews_show_less">Tampilkan lebih sedikit</string>
+    <string name="reviews_back">Kembali</string>
 </resources>

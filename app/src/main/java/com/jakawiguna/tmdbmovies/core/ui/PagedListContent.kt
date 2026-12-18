@@ -11,9 +11,11 @@ import androidx.compose.foundation.lazy.grid.GridItemSpan
 import androidx.compose.foundation.lazy.grid.LazyGridScope
 import androidx.compose.material3.CircularProgressIndicator
 import androidx.compose.material3.MaterialTheme
+import androidx.compose.material3.SnackbarHostState
 import androidx.compose.material3.Text
 import androidx.compose.material3.TextButton
 import androidx.compose.runtime.Composable
+import androidx.compose.runtime.LaunchedEffect
 import androidx.compose.ui.Alignment
 import androidx.compose.ui.Modifier
 import androidx.compose.ui.res.stringResource
@@ -29,6 +31,25 @@ import com.jakawiguna.tmdbmovies.core.error.messageRes
 private const val FOOTER_KEY = "paging-footer"
 private val FOOTER_PADDING = 16.dp
 private val FOOTER_SPINNER_SIZE = 24.dp
+
+/**
+ * Shows a snackbar when a refresh fails while rows are still on screen. The rows stay visible;
+ * the message tells the user the refresh did not work.
+ */
+@Composable
+fun RefreshErrorSnackbar(
+    loadStates: CombinedLoadStates,
+    itemCount: Int,
+    hostState: SnackbarHostState,
+) {
+    val message =
+        loadStates
+            .refreshErrorWithContent(itemCount)
+            ?.let { stringResource(it.messageRes()) }
+    LaunchedEffect(message) {
+        message?.let { hostState.showSnackbar(it) }
+    }
+}
 
 /** Footer of a paged list: a spinner while the next page loads, a Retry row when it fails, nothing otherwise. */
 @Composable

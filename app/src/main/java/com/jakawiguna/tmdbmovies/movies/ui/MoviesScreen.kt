@@ -17,7 +17,6 @@ import androidx.compose.material3.Text
 import androidx.compose.material3.TopAppBar
 import androidx.compose.material3.pulltorefresh.PullToRefreshBox
 import androidx.compose.runtime.Composable
-import androidx.compose.runtime.LaunchedEffect
 import androidx.compose.runtime.remember
 import androidx.compose.ui.Alignment
 import androidx.compose.ui.Modifier
@@ -35,8 +34,9 @@ import com.jakawiguna.tmdbmovies.core.error.messageRes
 import com.jakawiguna.tmdbmovies.core.ui.EmptyView
 import com.jakawiguna.tmdbmovies.core.ui.ErrorView
 import com.jakawiguna.tmdbmovies.core.ui.ListState
+import com.jakawiguna.tmdbmovies.core.ui.LoadingView
+import com.jakawiguna.tmdbmovies.core.ui.RefreshErrorSnackbar
 import com.jakawiguna.tmdbmovies.core.ui.pagingFooter
-import com.jakawiguna.tmdbmovies.core.ui.refreshErrorWithContent
 import com.jakawiguna.tmdbmovies.core.ui.toListState
 import com.jakawiguna.tmdbmovies.movies.domain.Movie
 
@@ -55,11 +55,7 @@ fun MoviesScreen(
 ) {
     val state = movies.loadState.toListState(movies.itemCount)
     val snackbarHostState = remember { SnackbarHostState() }
-    val refreshError = movies.loadState.refreshErrorWithContent(movies.itemCount)
-    val refreshErrorMessage = refreshError?.let { stringResource(it.messageRes()) }
-    LaunchedEffect(refreshErrorMessage) {
-        refreshErrorMessage?.let { snackbarHostState.showSnackbar(it) }
-    }
+    RefreshErrorSnackbar(movies.loadState, movies.itemCount, snackbarHostState)
 
     Scaffold(
         modifier = modifier.fillMaxSize(),
@@ -81,7 +77,7 @@ fun MoviesScreen(
         val contentModifier = Modifier.padding(innerPadding)
         when (state) {
             ListState.Loading -> {
-                LoadingContent(contentModifier)
+                LoadingView(R.string.movies_loading, contentModifier)
             }
 
             ListState.Empty -> {
@@ -109,14 +105,6 @@ fun MoviesScreen(
                 }
             }
         }
-    }
-}
-
-@Composable
-private fun LoadingContent(modifier: Modifier) {
-    val label = stringResource(R.string.movies_loading)
-    Box(modifier = modifier.fillMaxSize(), contentAlignment = Alignment.Center) {
-        CircularProgressIndicator(modifier = Modifier.semantics { contentDescription = label })
     }
 }
 
