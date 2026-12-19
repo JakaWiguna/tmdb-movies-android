@@ -1,16 +1,20 @@
 package com.jakawiguna.tmdbmovies.core.network
 
+import android.content.Context
 import com.jakawiguna.tmdbmovies.BuildConfig
 import dagger.Module
 import dagger.Provides
 import dagger.hilt.InstallIn
+import dagger.hilt.android.qualifiers.ApplicationContext
 import dagger.hilt.components.SingletonComponent
 import kotlinx.serialization.json.Json
+import okhttp3.Cache
 import okhttp3.MediaType.Companion.toMediaType
 import okhttp3.OkHttpClient
 import okhttp3.logging.HttpLoggingInterceptor
 import retrofit2.Retrofit
 import retrofit2.converter.kotlinx.serialization.asConverterFactory
+import java.io.File
 import javax.inject.Singleton
 
 fun buildTmdbApi(
@@ -36,6 +40,9 @@ fun createLoggingInterceptor(log: (String) -> Unit): HttpLoggingInterceptor =
 @Module
 @InstallIn(SingletonComponent::class)
 object NetworkModule {
+    private const val HTTP_CACHE_DIR = "http"
+    private const val HTTP_CACHE_BYTES = 10L * 1024L * 1024L
+
     @Provides
     @Singleton
     fun provideJson(): Json =
@@ -46,10 +53,14 @@ object NetworkModule {
 
     @Provides
     @Singleton
-    fun provideOkHttpClient(): OkHttpClient =
+    fun provideOkHttpClient(
+        @ApplicationContext context: Context,
+    ): OkHttpClient =
         OkHttpClient
             .Builder()
+            .cache(Cache(File(context.cacheDir, HTTP_CACHE_DIR), HTTP_CACHE_BYTES))
             .addInterceptor(TmdbAuthInterceptor { TmdbConfig.token() })
+            .addInterceptor(OfflineFallbackInterceptor())
             .apply {
                 if (BuildConfig.DEBUG) {
                     addInterceptor(createLoggingInterceptor { println(it) })
