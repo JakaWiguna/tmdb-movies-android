@@ -1,7 +1,7 @@
 package com.jakawiguna.tmdbmovies.movies.di
 
-import com.jakawiguna.tmdbmovies.movies.data.NetworkMoviesRepository
-import com.jakawiguna.tmdbmovies.movies.domain.MoviesRepository
+import com.jakawiguna.tmdbmovies.movies.data.repository.MoviesRepositoryImpl
+import com.jakawiguna.tmdbmovies.movies.domain.repository.MoviesRepository
 import dagger.Binds
 import dagger.Module
 import dagger.hilt.InstallIn
@@ -11,5 +11,5 @@ import dagger.hilt.components.SingletonComponent
 @InstallIn(SingletonComponent::class)
 abstract class MoviesModule {
     @Binds
-    abstract fun bindMoviesRepository(impl: NetworkMoviesRepository): MoviesRepository
+    abstract fun bindMoviesRepository(impl: MoviesRepositoryImpl): MoviesRepository
 }

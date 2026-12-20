@@ -1,5 +1,7 @@
 package com.jakawiguna.tmdbmovies.detail.domain
 
+import com.jakawiguna.tmdbmovies.detail.domain.model.Trailer
+import com.jakawiguna.tmdbmovies.detail.domain.model.Video
 import org.junit.Assert.assertEquals
 import org.junit.Assert.assertNull
 import org.junit.Test

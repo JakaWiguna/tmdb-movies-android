@@ -1,5 +1,8 @@
 package com.jakawiguna.tmdbmovies.detail.domain
 
+import com.jakawiguna.tmdbmovies.detail.domain.model.Trailer
+import com.jakawiguna.tmdbmovies.detail.domain.model.Video
+
 private const val SITE_YOUTUBE = "YouTube"
 private const val TYPE_TRAILER = "Trailer"
 private const val TYPE_TEASER = "Teaser"

@@ -27,14 +27,14 @@ import androidx.navigation3.runtime.rememberSaveableStateHolderNavEntryDecorator
 import androidx.navigation3.scene.Scene
 import androidx.navigation3.ui.NavDisplay
 import androidx.paging.compose.collectAsLazyPagingItems
-import com.jakawiguna.tmdbmovies.detail.ui.DetailRoute
-import com.jakawiguna.tmdbmovies.detail.ui.DetailViewModel
-import com.jakawiguna.tmdbmovies.genres.ui.GenresScreen
-import com.jakawiguna.tmdbmovies.genres.ui.GenresViewModel
-import com.jakawiguna.tmdbmovies.movies.ui.MoviesScreen
-import com.jakawiguna.tmdbmovies.movies.ui.MoviesViewModel
-import com.jakawiguna.tmdbmovies.reviews.ui.ReviewsScreen
-import com.jakawiguna.tmdbmovies.reviews.ui.ReviewsViewModel
+import com.jakawiguna.tmdbmovies.detail.presentation.DetailRoute
+import com.jakawiguna.tmdbmovies.detail.presentation.DetailViewModel
+import com.jakawiguna.tmdbmovies.genres.presentation.GenresScreen
+import com.jakawiguna.tmdbmovies.genres.presentation.GenresViewModel
+import com.jakawiguna.tmdbmovies.movies.presentation.MoviesScreen
+import com.jakawiguna.tmdbmovies.movies.presentation.MoviesViewModel
+import com.jakawiguna.tmdbmovies.reviews.presentation.ReviewsScreen
+import com.jakawiguna.tmdbmovies.reviews.presentation.ReviewsViewModel
 
 private const val TRANSITION_MILLIS = 250
 private const val SLIDE_FRACTION_DIVISOR = 10

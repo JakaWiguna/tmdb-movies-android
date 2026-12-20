@@ -1,7 +1,7 @@
 package com.jakawiguna.tmdbmovies.detail.di
 
-import com.jakawiguna.tmdbmovies.detail.data.NetworkMovieDetailRepository
-import com.jakawiguna.tmdbmovies.detail.domain.MovieDetailRepository
+import com.jakawiguna.tmdbmovies.detail.data.repository.MovieDetailRepositoryImpl
+import com.jakawiguna.tmdbmovies.detail.domain.repository.MovieDetailRepository
 import dagger.Binds
 import dagger.Module
 import dagger.hilt.InstallIn
@@ -11,5 +11,5 @@ import dagger.hilt.components.SingletonComponent
 @InstallIn(SingletonComponent::class)
 abstract class DetailModule {
     @Binds
-    abstract fun bindMovieDetailRepository(impl: NetworkMovieDetailRepository): MovieDetailRepository
+    abstract fun bindMovieDetailRepository(impl: MovieDetailRepositoryImpl): MovieDetailRepository
 }

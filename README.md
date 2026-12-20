@@ -34,7 +34,7 @@ CI runs the same command.
 ```
 core/              network, errors, shared UI
 genres/ movies/ detail/ reviews/
-                   each has ui, domain and data
+                   each has presentation, domain and data
 navigation/        screen routes
 ```
 

@@ -1,5 +1,9 @@
 package com.jakawiguna.tmdbmovies.core.network
 
+import com.jakawiguna.tmdbmovies.detail.data.remote.MovieDetailDto
+import com.jakawiguna.tmdbmovies.genres.data.remote.GenreListDto
+import com.jakawiguna.tmdbmovies.movies.data.remote.MovieDto
+import com.jakawiguna.tmdbmovies.reviews.data.remote.ReviewDto
 import retrofit2.http.GET
 import retrofit2.http.Path
 import retrofit2.http.Query
