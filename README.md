@@ -31,20 +31,41 @@ CI runs the same command.
 
 ## Structure
 
+Code is grouped by feature. Each feature has `data`, `domain`, `presentation` and `di`.
+
 ```
-core/              network, errors, shared UI
-genres/ movies/ detail/ reviews/
-                   each has presentation, domain and data
-navigation/        screen routes
+app/src/main/java/com/jakawiguna/tmdbmovies/
+├── MainActivity.kt, TmdbApp.kt
+├── core/
+│   ├── error/            AppError, AppResult, SafeApiCall
+│   ├── network/          TmdbApi, NetworkModule, interceptors, PagedDto
+│   └── ui/               StateViews, ListState, PagedListContent, theme/
+├── navigation/           Keys, AppNavigation
+├── genres/
+│   ├── data/             remote/, mapper/, repository/
+│   ├── domain/           model/, repository/, usecase/
+│   ├── presentation/     GenresScreen, GenresViewModel, AboutSheet
+│   └── di/
+├── movies/
+│   ├── data/             remote/, mapper/, paging/, repository/
+│   ├── domain/           model/, repository/, usecase/
+│   ├── presentation/     MoviesScreen, MoviesViewModel, MovieCard
+│   └── di/
+├── detail/
+│   ├── data/             remote/, mapper/, repository/
+│   ├── domain/           model/, repository/, usecase/, TrailerSelector
+│   ├── presentation/     DetailScreen, DetailViewModel, TrailerPlayer
+│   └── di/
+└── reviews/
+    ├── data/             remote/, mapper/, paging/, repository/
+    ├── domain/           model/, repository/, usecase/
+    ├── presentation/     ReviewsScreen, ReviewsViewModel, ReviewItem
+    └── di/
 ```
 
-```mermaid
-flowchart LR
-    Screen --> ViewModel
-    ViewModel --> UseCase
-    UseCase --> Repository
-    Repository --> API[TMDB API]
-```
+Tests in `app/src/test/` mirror this layout.
+
+Flow: `Screen → ViewModel → UseCase → Repository → TMDB API`
 
 ## Notes
 
