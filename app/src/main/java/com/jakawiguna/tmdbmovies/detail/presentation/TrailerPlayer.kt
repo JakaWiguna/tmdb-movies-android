@@ -128,7 +128,7 @@ private fun Player(
 }
 
 /** The app's player: no autoplay, initialized with our listener, network events handled by the library. */
-private fun createYouTubePlayer(
+internal fun createYouTubePlayer(
     context: Context,
     listener: YouTubePlayerListener,
 ): YouTubePlayerView =

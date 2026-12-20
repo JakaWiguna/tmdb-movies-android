@@ -14,10 +14,10 @@ import androidx.compose.animation.slideInHorizontally
 import androidx.compose.animation.slideOutHorizontally
 import androidx.compose.animation.togetherWith
 import androidx.compose.runtime.Composable
-import androidx.compose.runtime.collectAsState
 import androidx.compose.runtime.getValue
 import androidx.compose.ui.platform.LocalContext
 import androidx.hilt.lifecycle.viewmodel.compose.hiltViewModel
+import androidx.lifecycle.compose.collectAsStateWithLifecycle
 import androidx.lifecycle.viewmodel.navigation3.rememberViewModelStoreNavEntryDecorator
 import androidx.navigation3.runtime.NavBackStack
 import androidx.navigation3.runtime.NavKey
@@ -73,7 +73,7 @@ fun AppNavigation() {
 @Composable
 private fun GenresEntry(backStack: NavBackStack<NavKey>) {
     val viewModel = hiltViewModel<GenresViewModel>()
-    val state by viewModel.state.collectAsState()
+    val state by viewModel.state.collectAsStateWithLifecycle()
     GenresScreen(
         state = state,
         onGenreClick = { genre -> backStack.navigate(from = GenresKey, to = MoviesKey(genre.id, genre.name)) },

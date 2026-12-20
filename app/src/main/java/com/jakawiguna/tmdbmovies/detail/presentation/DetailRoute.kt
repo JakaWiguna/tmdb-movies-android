@@ -1,28 +1,24 @@
 package com.jakawiguna.tmdbmovies.detail.presentation
 
 import androidx.compose.runtime.Composable
-import androidx.compose.runtime.LaunchedEffect
-import androidx.compose.runtime.collectAsState
 import androidx.compose.runtime.getValue
 import androidx.compose.ui.platform.LocalContext
+import androidx.lifecycle.compose.collectAsStateWithLifecycle
 
-/** Connects [DetailViewModel] to the stateless [DetailScreen]: renders state and handles one-shot events. */
+/**
+ * Connects [DetailViewModel] to the stateless [DetailScreen]. A trailer that cannot play inline is
+ * handed to the YouTube app straight from the UI: the failure starts in the player, so it needs no
+ * round trip through the ViewModel.
+ */
 @Composable
 fun DetailRoute(
     viewModel: DetailViewModel,
     onBack: () -> Unit,
     onReviewsClick: (movieTitle: String) -> Unit,
+    playerFactory: PlayerFactory = ::createYouTubePlayer,
 ) {
-    val state by viewModel.state.collectAsState()
+    val state by viewModel.state.collectAsStateWithLifecycle()
     val context = LocalContext.current
-
-    LaunchedEffect(viewModel) {
-        viewModel.events.collect { event ->
-            when (event) {
-                is DetailEvent.OpenYouTube -> context.openYouTube(event.key)
-            }
-        }
-    }
 
     DetailScreen(
         state = state,
@@ -30,7 +26,11 @@ fun DetailRoute(
         onRetry = viewModel::retry,
         onBack = onBack,
         trailerContent = { trailer ->
-            TrailerPlayer(trailer, onPlayerFailed = viewModel::onTrailerFailed)
+            TrailerPlayer(
+                trailer = trailer,
+                onPlayerFailed = { context.openYouTube(trailer.youtubeKey) },
+                playerFactory = playerFactory,
+            )
         },
     )
 }

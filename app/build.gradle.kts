@@ -97,6 +97,7 @@ dependencies {
     implementation(libs.coil.network.okhttp)
     implementation(libs.androidyoutubeplayer.core)
     implementation(libs.androidx.lifecycle.runtime.ktx)
+    implementation(libs.androidx.lifecycle.runtime.compose)
     implementation(libs.kotlinx.serialization.json)
     implementation(libs.hilt.android)
     ksp(libs.hilt.compiler)

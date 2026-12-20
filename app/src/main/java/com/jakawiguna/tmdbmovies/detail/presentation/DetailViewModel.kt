@@ -10,12 +10,9 @@ import dagger.assisted.AssistedFactory
 import dagger.assisted.AssistedInject
 import dagger.hilt.android.lifecycle.HiltViewModel
 import kotlinx.coroutines.Job
-import kotlinx.coroutines.channels.Channel
-import kotlinx.coroutines.flow.Flow
 import kotlinx.coroutines.flow.MutableStateFlow
 import kotlinx.coroutines.flow.StateFlow
 import kotlinx.coroutines.flow.asStateFlow
-import kotlinx.coroutines.flow.receiveAsFlow
 import kotlinx.coroutines.launch
 
 @HiltViewModel(assistedFactory = DetailViewModel.Factory::class)
@@ -28,10 +25,6 @@ class DetailViewModel
         private val _state = MutableStateFlow<DetailUiState>(DetailUiState.Loading)
         val state: StateFlow<DetailUiState> = _state.asStateFlow()
 
-        // Bounded buffer, one consumer: an event waits for the screen and is handled once.
-        private val _events = Channel<DetailEvent>(Channel.BUFFERED)
-        val events: Flow<DetailEvent> = _events.receiveAsFlow()
-
         private var loadJob: Job? = null
 
         init {
@@ -39,12 +32,6 @@ class DetailViewModel
         }
 
         fun retry() = load()
-
-        /** The inline player could not play the trailer; hand it to the YouTube app instead. */
-        fun onTrailerFailed() {
-            val trailer = (state.value as? DetailUiState.Content)?.detail?.trailer ?: return
-            _events.trySend(DetailEvent.OpenYouTube(trailer.youtubeKey))
-        }
 
         private fun load() {
             loadJob?.cancel()

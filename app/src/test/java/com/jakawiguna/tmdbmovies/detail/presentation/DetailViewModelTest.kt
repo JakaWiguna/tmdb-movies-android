@@ -1,6 +1,5 @@
 package com.jakawiguna.tmdbmovies.detail.presentation
 
-import app.cash.turbine.test
 import com.jakawiguna.tmdbmovies.core.error.AppError
 import com.jakawiguna.tmdbmovies.core.error.AppResult
 import com.jakawiguna.tmdbmovies.core.testing.MainDispatcherRule
@@ -10,9 +9,7 @@ import com.jakawiguna.tmdbmovies.detail.domain.repository.MovieDetailRepository
 import com.jakawiguna.tmdbmovies.detail.domain.usecase.GetMovieDetailUseCase
 import kotlinx.coroutines.flow.Flow
 import kotlinx.coroutines.flow.flowOf
-import kotlinx.coroutines.test.runTest
 import org.junit.Assert.assertEquals
-import org.junit.Assert.assertTrue
 import org.junit.Rule
 import org.junit.Test
 
@@ -59,30 +56,4 @@ class DetailViewModelTest {
 
         assertEquals(DetailUiState.Error(AppError.NotFound), viewModel.state.value)
     }
-
-    @Test
-    fun trailerFailed_opensYouTubeWithTheKey() =
-        runTest {
-            val viewModel = viewModel(AppResult.Success(detail()))
-            mainDispatcherRule.dispatcher.scheduler.advanceUntilIdle()
-
-            viewModel.events.test {
-                viewModel.onTrailerFailed()
-                assertEquals(DetailEvent.OpenYouTube("abc"), awaitItem())
-                cancelAndIgnoreRemainingEvents()
-            }
-        }
-
-    @Test
-    fun trailerFailed_withoutTrailer_emitsNothing() =
-        runTest {
-            val viewModel = viewModel(AppResult.Success(detail(trailer = null)))
-            mainDispatcherRule.dispatcher.scheduler.advanceUntilIdle()
-
-            viewModel.events.test {
-                viewModel.onTrailerFailed()
-                expectNoEvents()
-            }
-            assertTrue(viewModel.state.value is DetailUiState.Content)
-        }
 }
