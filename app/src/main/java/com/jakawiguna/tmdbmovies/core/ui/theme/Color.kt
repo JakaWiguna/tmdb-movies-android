@@ -5,8 +5,7 @@ import androidx.compose.material3.darkColorScheme
 import androidx.compose.material3.lightColorScheme
 import androidx.compose.ui.graphics.Color
 
-// Palette B, Gold on Ink. Anchors from the UI spec section 2; other roles are tuned for contrast
-// and checked by ColorContrastTest.
+// Palette B, Gold on Ink. Other roles are tuned for readable contrast.
 val TmdbDarkColorScheme: ColorScheme =
     darkColorScheme(
         primary = Color(0xFFF2B63C),
