@@ -1,7 +1,6 @@
-package com.jakawiguna.tmdbmovies.genres.data.mapper
+package com.jakawiguna.tmdbmovies.core.network
 
-import com.jakawiguna.tmdbmovies.genres.data.remote.GenreDto
-import com.jakawiguna.tmdbmovies.genres.domain.model.Genre
+import com.jakawiguna.tmdbmovies.core.model.Genre
 import org.junit.Assert.assertEquals
 import org.junit.Test
 

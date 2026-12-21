@@ -3,8 +3,8 @@ package com.jakawiguna.tmdbmovies.genres.presentation
 import app.cash.turbine.test
 import com.jakawiguna.tmdbmovies.core.error.AppError
 import com.jakawiguna.tmdbmovies.core.error.AppResult
+import com.jakawiguna.tmdbmovies.core.model.Genre
 import com.jakawiguna.tmdbmovies.core.testing.MainDispatcherRule
-import com.jakawiguna.tmdbmovies.genres.domain.model.Genre
 import com.jakawiguna.tmdbmovies.genres.domain.usecase.GetGenresUseCase
 import io.mockk.coEvery
 import io.mockk.mockk

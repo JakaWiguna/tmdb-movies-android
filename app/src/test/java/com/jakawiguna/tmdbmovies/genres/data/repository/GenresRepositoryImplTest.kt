@@ -2,10 +2,10 @@ package com.jakawiguna.tmdbmovies.genres.data.repository
 
 import com.jakawiguna.tmdbmovies.core.error.AppError
 import com.jakawiguna.tmdbmovies.core.error.AppResult
-import com.jakawiguna.tmdbmovies.core.network.TmdbApi
-import com.jakawiguna.tmdbmovies.genres.data.remote.GenreDto
+import com.jakawiguna.tmdbmovies.core.model.Genre
+import com.jakawiguna.tmdbmovies.core.network.GenreDto
 import com.jakawiguna.tmdbmovies.genres.data.remote.GenreListDto
-import com.jakawiguna.tmdbmovies.genres.domain.model.Genre
+import com.jakawiguna.tmdbmovies.genres.data.remote.GenresApi
 import io.mockk.coEvery
 import io.mockk.mockk
 import kotlinx.coroutines.test.runTest
@@ -17,7 +17,7 @@ import retrofit2.Response
 import java.io.IOException
 
 class GenresRepositoryImplTest {
-    private val api: TmdbApi = mockk()
+    private val api: GenresApi = mockk()
     private val repository = GenresRepositoryImpl(api)
 
     @Test

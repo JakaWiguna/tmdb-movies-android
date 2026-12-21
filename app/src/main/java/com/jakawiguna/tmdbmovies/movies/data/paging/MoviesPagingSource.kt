@@ -5,15 +5,15 @@ import androidx.paging.PagingState
 import com.jakawiguna.tmdbmovies.core.error.AppException
 import com.jakawiguna.tmdbmovies.core.error.AppResult
 import com.jakawiguna.tmdbmovies.core.error.safeApiCall
-import com.jakawiguna.tmdbmovies.core.network.TmdbApi
 import com.jakawiguna.tmdbmovies.movies.data.mapper.toDomain
+import com.jakawiguna.tmdbmovies.movies.data.remote.MoviesApi
 import com.jakawiguna.tmdbmovies.movies.domain.model.Movie
 
 private const val FIRST_PAGE = 1
 
 /** Loads one TMDB discover page per key. The key is the page number; the last page has no next key. */
 class MoviesPagingSource(
-    private val api: TmdbApi,
+    private val api: MoviesApi,
     private val genreId: Int,
 ) : PagingSource<Int, Movie>() {
     // TMDB pages can overlap while results shift; ids already emitted by this source are skipped so

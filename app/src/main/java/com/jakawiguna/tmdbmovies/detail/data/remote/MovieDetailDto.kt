@@ -1,6 +1,6 @@
 package com.jakawiguna.tmdbmovies.detail.data.remote
 
-import com.jakawiguna.tmdbmovies.genres.data.remote.GenreDto
+import com.jakawiguna.tmdbmovies.core.network.GenreDto
 import kotlinx.serialization.SerialName
 import kotlinx.serialization.Serializable
 

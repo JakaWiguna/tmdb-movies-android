@@ -1,6 +1,6 @@
 package com.jakawiguna.tmdbmovies.detail.domain.model
 
-import com.jakawiguna.tmdbmovies.genres.domain.model.Genre
+import com.jakawiguna.tmdbmovies.core.model.Genre
 
 data class MovieDetail(
     val id: Int,

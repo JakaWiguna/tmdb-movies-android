@@ -7,8 +7,8 @@ import androidx.compose.ui.test.performClick
 import androidx.compose.ui.test.performTouchInput
 import androidx.compose.ui.test.swipeUp
 import com.jakawiguna.tmdbmovies.core.error.AppError
+import com.jakawiguna.tmdbmovies.core.model.Genre
 import com.jakawiguna.tmdbmovies.core.ui.theme.TmdbTheme
-import com.jakawiguna.tmdbmovies.genres.domain.model.Genre
 import org.junit.Assert.assertTrue
 import org.junit.Rule
 import org.junit.Test

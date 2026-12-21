@@ -3,7 +3,7 @@ package com.jakawiguna.tmdbmovies.genres.presentation
 import androidx.lifecycle.ViewModel
 import androidx.lifecycle.viewModelScope
 import com.jakawiguna.tmdbmovies.core.error.AppResult
-import com.jakawiguna.tmdbmovies.genres.domain.model.Genre
+import com.jakawiguna.tmdbmovies.core.model.Genre
 import com.jakawiguna.tmdbmovies.genres.domain.usecase.GetGenresUseCase
 import dagger.hilt.android.lifecycle.HiltViewModel
 import kotlinx.coroutines.flow.MutableStateFlow

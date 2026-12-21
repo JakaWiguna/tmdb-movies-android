@@ -3,8 +3,8 @@ package com.jakawiguna.tmdbmovies.reviews.data.paging
 import androidx.paging.PagingSource.LoadParams
 import androidx.paging.PagingSource.LoadResult
 import com.jakawiguna.tmdbmovies.core.network.PagedDto
-import com.jakawiguna.tmdbmovies.core.network.TmdbApi
 import com.jakawiguna.tmdbmovies.reviews.data.remote.ReviewDto
+import com.jakawiguna.tmdbmovies.reviews.data.remote.ReviewsApi
 import com.jakawiguna.tmdbmovies.reviews.domain.model.Review
 import io.mockk.coEvery
 import io.mockk.mockk
@@ -14,7 +14,7 @@ import org.junit.Assert.assertNull
 import org.junit.Test
 
 class ReviewsPagingSourceTest {
-    private val api: TmdbApi = mockk()
+    private val api: ReviewsApi = mockk()
     private val source = ReviewsPagingSource(api, movieId = 27205)
 
     private fun refresh() = LoadParams.Refresh<Int>(key = null, loadSize = 20, placeholdersEnabled = false)

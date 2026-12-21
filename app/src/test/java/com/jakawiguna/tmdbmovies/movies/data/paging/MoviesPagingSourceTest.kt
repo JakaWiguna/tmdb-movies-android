@@ -5,8 +5,8 @@ import androidx.paging.PagingSource.LoadResult
 import com.jakawiguna.tmdbmovies.core.error.AppError
 import com.jakawiguna.tmdbmovies.core.error.toAppError
 import com.jakawiguna.tmdbmovies.core.network.PagedDto
-import com.jakawiguna.tmdbmovies.core.network.TmdbApi
 import com.jakawiguna.tmdbmovies.movies.data.remote.MovieDto
+import com.jakawiguna.tmdbmovies.movies.data.remote.MoviesApi
 import com.jakawiguna.tmdbmovies.movies.domain.model.Movie
 import io.mockk.coEvery
 import io.mockk.coVerify
@@ -20,7 +20,7 @@ import retrofit2.HttpException
 import retrofit2.Response
 
 class MoviesPagingSourceTest {
-    private val api: TmdbApi = mockk()
+    private val api: MoviesApi = mockk()
     private val source = MoviesPagingSource(api, genreId = 28)
 
     private fun refresh() = LoadParams.Refresh<Int>(key = null, loadSize = 20, placeholdersEnabled = false)

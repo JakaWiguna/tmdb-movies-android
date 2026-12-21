@@ -3,8 +3,8 @@ package com.jakawiguna.tmdbmovies.movies.data.repository
 import androidx.paging.Pager
 import androidx.paging.PagingConfig
 import androidx.paging.PagingData
-import com.jakawiguna.tmdbmovies.core.network.TmdbApi
 import com.jakawiguna.tmdbmovies.movies.data.paging.MoviesPagingSource
+import com.jakawiguna.tmdbmovies.movies.data.remote.MoviesApi
 import com.jakawiguna.tmdbmovies.movies.domain.model.Movie
 import com.jakawiguna.tmdbmovies.movies.domain.repository.MoviesRepository
 import kotlinx.coroutines.flow.Flow
@@ -15,7 +15,7 @@ private const val PAGE_SIZE = 20
 class MoviesRepositoryImpl
     @Inject
     constructor(
-        private val api: TmdbApi,
+        private val api: MoviesApi,
     ) : MoviesRepository {
         override fun movies(genreId: Int): Flow<PagingData<Movie>> =
             Pager(

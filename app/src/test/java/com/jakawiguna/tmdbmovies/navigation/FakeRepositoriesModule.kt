@@ -6,11 +6,11 @@ import androidx.paging.PagingData
 import androidx.paging.PagingSource
 import androidx.paging.PagingState
 import com.jakawiguna.tmdbmovies.core.error.AppResult
+import com.jakawiguna.tmdbmovies.core.model.Genre
 import com.jakawiguna.tmdbmovies.detail.di.DetailModule
 import com.jakawiguna.tmdbmovies.detail.domain.model.MovieDetail
 import com.jakawiguna.tmdbmovies.detail.domain.repository.MovieDetailRepository
 import com.jakawiguna.tmdbmovies.genres.di.GenresModule
-import com.jakawiguna.tmdbmovies.genres.domain.model.Genre
 import com.jakawiguna.tmdbmovies.genres.domain.repository.GenresRepository
 import com.jakawiguna.tmdbmovies.movies.di.MoviesModule
 import com.jakawiguna.tmdbmovies.movies.domain.model.Movie

@@ -44,11 +44,11 @@ import com.jakawiguna.tmdbmovies.BuildConfig
 import com.jakawiguna.tmdbmovies.R
 import com.jakawiguna.tmdbmovies.core.error.AppError
 import com.jakawiguna.tmdbmovies.core.error.messageRes
+import com.jakawiguna.tmdbmovies.core.model.Genre
 import com.jakawiguna.tmdbmovies.core.ui.EmptyView
 import com.jakawiguna.tmdbmovies.core.ui.ErrorView
 import com.jakawiguna.tmdbmovies.core.ui.theme.genreAccentIndex
 import com.jakawiguna.tmdbmovies.core.ui.theme.genreIcon
-import com.jakawiguna.tmdbmovies.genres.domain.model.Genre
 
 private val TILE_MIN_WIDTH = 156.dp
 private val TILE_MIN_HEIGHT = 88.dp

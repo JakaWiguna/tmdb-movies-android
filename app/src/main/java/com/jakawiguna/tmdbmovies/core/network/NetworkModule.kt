@@ -17,18 +17,24 @@ import retrofit2.converter.kotlinx.serialization.asConverterFactory
 import java.io.File
 import javax.inject.Singleton
 
-fun buildTmdbApi(
+/** The one Json setup for TMDB responses: unknown fields are ignored and nulls may be omitted. */
+fun buildTmdbJson(): Json =
+    Json {
+        ignoreUnknownKeys = true
+        explicitNulls = false
+    }
+
+fun buildRetrofit(
     baseUrl: String,
     client: OkHttpClient,
     json: Json,
-): TmdbApi =
+): Retrofit =
     Retrofit
         .Builder()
         .baseUrl(baseUrl)
         .client(client)
         .addConverterFactory(json.asConverterFactory("application/json".toMediaType()))
         .build()
-        .create(TmdbApi::class.java)
 
 /** Logs request and response bodies. The Authorization header is always redacted. */
 fun createLoggingInterceptor(log: (String) -> Unit): HttpLoggingInterceptor =
@@ -45,11 +51,7 @@ object NetworkModule {
 
     @Provides
     @Singleton
-    fun provideJson(): Json =
-        Json {
-            ignoreUnknownKeys = true
-            explicitNulls = false
-        }
+    fun provideJson(): Json = buildTmdbJson()
 
     @Provides
     @Singleton
@@ -69,8 +71,8 @@ object NetworkModule {
 
     @Provides
     @Singleton
-    fun provideTmdbApi(
+    fun provideRetrofit(
         json: Json,
         client: OkHttpClient,
-    ): TmdbApi = buildTmdbApi(TmdbConfig.BASE_URL, client, json)
+    ): Retrofit = buildRetrofit(TmdbConfig.BASE_URL, client, json)
 }

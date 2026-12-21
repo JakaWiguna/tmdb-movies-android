@@ -2,14 +2,14 @@ package com.jakawiguna.tmdbmovies.detail.data.repository
 
 import com.jakawiguna.tmdbmovies.core.error.AppError
 import com.jakawiguna.tmdbmovies.core.error.AppResult
-import com.jakawiguna.tmdbmovies.core.network.TmdbApi
+import com.jakawiguna.tmdbmovies.core.model.Genre
+import com.jakawiguna.tmdbmovies.core.network.GenreDto
+import com.jakawiguna.tmdbmovies.detail.data.remote.MovieDetailApi
 import com.jakawiguna.tmdbmovies.detail.data.remote.MovieDetailDto
 import com.jakawiguna.tmdbmovies.detail.data.remote.VideoDto
 import com.jakawiguna.tmdbmovies.detail.data.remote.VideosDto
 import com.jakawiguna.tmdbmovies.detail.domain.model.MovieDetail
 import com.jakawiguna.tmdbmovies.detail.domain.model.Trailer
-import com.jakawiguna.tmdbmovies.genres.data.remote.GenreDto
-import com.jakawiguna.tmdbmovies.genres.domain.model.Genre
 import io.mockk.coEvery
 import io.mockk.mockk
 import kotlinx.coroutines.flow.first
@@ -21,7 +21,7 @@ import retrofit2.HttpException
 import retrofit2.Response
 
 class MovieDetailRepositoryImplTest {
-    private val api: TmdbApi = mockk()
+    private val api: MovieDetailApi = mockk()
     private val repository = MovieDetailRepositoryImpl(api)
 
     @Test
